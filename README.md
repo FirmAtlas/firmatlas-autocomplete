@@ -101,7 +101,7 @@ The dropdown uses the classes `kbo-ac-popup`, `kbo-ac-list`, `kbo-ac-option` (wi
 .kbo-ac-popup {
   --kbo-bg: #fff;
   --kbo-fg: #111827;
-  --kbo-muted: #6b7280;
+  --kbo-muted: #4b5563;
   --kbo-border: rgba(17, 24, 39, 0.12);
   --kbo-active: #f3f4f6;
   --kbo-radius: 10px;
@@ -119,6 +119,12 @@ npm install
 npm test          # Vitest in jsdom, including an axe accessibility scan
 npm run build     # dist/, fails over 10 KB gzipped
 npm run demo      # http://localhost:5173/demo/ — sample data, or ?key=kbo_pk_live_… for the live API
+```
+
+`scripts/browser-check.sh` runs the demo in Chromium, Firefox, WebKit and WebKit on an iPhone profile (keyboard and touch selection, the API down or refusing the key, the built IIFE bundle) and scans it with axe. It needs Docker, `npm run build` and a running `npm run demo`; Playwright and axe go into a Docker volume, not into this repo. It uses the demo's sample data unless `ENDPOINT` points at a live autocomplete endpoint the page can call (same origin, or one that answers CORS); then set `NUM_Q` and `NUM_VAT` to a number in that data. `BASE` changes the demo URL (default `http://host.docker.internal:5173`).
+
+```sh
+./scripts/browser-check.sh
 ```
 
 ## Licence
