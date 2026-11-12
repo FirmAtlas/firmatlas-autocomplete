@@ -21,7 +21,7 @@ const attached = new WeakMap<HTMLInputElement, Autocomplete>();
 /**
  * Attaches the widget to every `input[data-kbo-autocomplete]` under root that
  * has none yet, reading `data-kbo-key`, `data-kbo-lang`, `data-kbo-limit`,
- * `data-kbo-endpoint`, `data-kbo-unstyled` and `data-kbo-fill-*` (a CSS
+ * `data-kbo-endpoint`, `data-kbo-container`, `data-kbo-unstyled` and `data-kbo-fill-*` (a CSS
  * selector per field). Returns the widgets it created.
  */
 export function init(root: ParentNode = document): Autocomplete[] {
@@ -44,6 +44,7 @@ export function init(root: ParentNode = document): Autocomplete[] {
       ...(d["kboLang"] ? { lang: d["kboLang"] as Lang } : {}),
       ...(d["kboLimit"] ? { limit: Number(d["kboLimit"]) } : {}),
       ...(d["kboEndpoint"] ? { endpoint: d["kboEndpoint"] } : {}),
+      ...(d["kboContainer"] ? { container: d["kboContainer"] } : {}),
       unstyled: d["kboUnstyled"] !== undefined,
     });
     attached.set(input, w);

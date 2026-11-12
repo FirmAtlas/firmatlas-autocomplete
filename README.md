@@ -25,7 +25,7 @@ The widget needs a **publishable key** (`kbo_pk_live_…`) from [firmatlas.be](h
   data-kbo-fill-city="#city"
   data-kbo-fill-country="#country"
 />
-<script src="https://cdn.jsdelivr.net/npm/@firmatlas/autocomplete@0.1.0/dist/firmatlas-autocomplete.iife.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@firmatlas/autocomplete@0.2.0/dist/firmatlas-autocomplete.iife.js" defer></script>
 ```
 
 The script attaches itself to every `input[data-kbo-autocomplete]` once the page has loaded. For inputs added later, call `KboAutocomplete.init()`.
@@ -44,6 +44,7 @@ The script attaches itself to every `input[data-kbo-autocomplete]` once the page
 | `data-kbo-unstyled` | Skip the built-in styles |
 | `data-kbo-theme="auto"` | Follow the visitor's dark mode |
 | `data-kbo-endpoint` | Another API endpoint, e.g. a self-hosted engine behind your own gateway |
+| `data-kbo-container` | Where the dropdown goes, as a CSS selector (default `<body>`); keep it out of elements with a CSS transform |
 
 Each `data-kbo-fill-*` value is a CSS selector. Filled fields get `input` and `change` events, so frameworks see the new values.
 
@@ -66,6 +67,8 @@ const widget = attach(document.querySelector("#company"), {
 
 With the script tag, the same function is `KboAutocomplete.attach(input, options)`.
 
+Results show a small "Peppol" tag for companies registered to receive invoices over Peppol, and the company carries `peppol` (`true`, `false`, or `null` before the first check).
+
 Every selection also fires a bubbling `kbo:select` event on the input, with the company as `event.detail`:
 
 ```json
@@ -82,7 +85,8 @@ Every selection also fires a bubbling `kbo:select` event on the input, with the 
     "municipality": "Brussel",
     "country": "België",
     "country_code": "BE"
-  }
+  },
+  "peppol": true
 }
 ```
 

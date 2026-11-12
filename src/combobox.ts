@@ -126,7 +126,10 @@ export function attach(input: HTMLInputElement, options: AttachOptions): Autocom
   const status = el(doc, "div", "kbo-ac-status");
   status.setAttribute("role", "status");
   status.setAttribute("aria-live", "polite");
-  doc.body.append(popup, status);
+  // The status region sits next to the input, inside the page's landmarks; the dropdown goes where the site says.
+  input.insertAdjacentElement("afterend", status);
+  const target = typeof options.container === "string" ? doc.querySelector(options.container) : options.container;
+  (target ?? doc.body).append(popup);
 
   const before = {
     role: input.getAttribute("role"),
@@ -203,6 +206,12 @@ export function attach(input: HTMLInputElement, options: AttachOptions): Autocom
         li.setAttribute("aria-selected", "false");
         const name = el(doc, "span", "kbo-ac-name");
         name.textContent = c.name;
+        if (c.peppol === true) {
+          const tag = el(doc, "span", "kbo-ac-tag");
+          tag.textContent = "Peppol";
+          tag.title = t.peppol;
+          name.append(" ", tag);
+        }
         const meta = el(doc, "span", "kbo-ac-meta");
         meta.textContent = metaLine(c, lang);
         li.append(name, meta);

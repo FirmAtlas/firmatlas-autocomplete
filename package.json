@@ -1,6 +1,6 @@
 {
   "name": "@firmatlas/autocomplete",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Belgian company autocomplete for any form: search the KBO by name or number and fill in the company, VAT number and address.",
   "license": "MIT",
   "author": "Arne Van Daele (https://arnevandaele.com)",
