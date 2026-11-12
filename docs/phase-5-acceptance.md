@@ -31,4 +31,4 @@ The engine's search index on this machine answers only part of the data (`electr
 - axe `region` (moderate, best practice, not WCAG): the popup and the status region are appended to `<body>`, outside the page's landmarks. Fixing it means rendering the popup next to the input or in a container the site chooses (an option such as `container`), which touches positioning and is a design decision; not done.
 - Real Safari on macOS and Safari on an iPhone, including VoiceOver announcements, were not tested.
 - The `data-kbo-theme="auto"` dark palette is not on the demo page, so axe did not scan it.
-- The platform gateway's key and origin rules (publishable key, allowed origins, CORS) were not exercised; the gateway's own tests cover them.
+- The platform gateway's key and origin rules were exercised on 2026-11-12 through the WooCommerce plugin: allowed origin, refused origin (403 `origin_not_allowed`), CORS preflight, and a revoked key (401, the widget turns itself off with one console warning). See the plugin repository's `docs/phase-5-acceptance.md`.
