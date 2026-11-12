@@ -28,9 +28,11 @@ const ELECTRABEL: Company = {
     country: "België",
     country_code: "BE",
   },
+  peppol: true,
 };
 const GREEN: Company = {
   ...ELECTRABEL,
+  peppol: false,
   number: "0465399763",
   number_formatted: "0465.399.763",
   vat_number: "BE0465399763",
@@ -202,6 +204,21 @@ describe("the combobox", () => {
     expect(document.querySelector(".kbo-ac-credit")!.textContent).toBe("Gegevens: KBO");
   });
 
+  it("tags companies on Peppol and keeps the status region next to the input", async () => {
+    const { input, listbox } = setup();
+    expect(input.nextElementSibling?.getAttribute("role")).toBe("status");
+    type(input, "elec");
+    await wait(DEBOUNCED);
+    const options = listbox.querySelectorAll('[role="option"]');
+    expect(options[0]!.querySelector(".kbo-ac-tag")?.textContent).toBe("Peppol");
+    expect(options[1]!.querySelector(".kbo-ac-tag")).toBeNull();
+  });
+
+  it("puts the dropdown in the container the site names", () => {
+    const { listbox } = setup({ container: "form" });
+    expect(listbox.closest("form")).not.toBeNull();
+  });
+
   it("moves with the arrow keys and fills the form on Enter", async () => {
     const onSelect = vi.fn();
     const { input } = setup({ onSelect });
@@ -286,7 +303,7 @@ describe("the combobox", () => {
     await wait(DEBOUNCED);
     release!();
     await wait(10);
-    const names = [...listbox.querySelectorAll(".kbo-ac-name")].map((n) => n.textContent);
+    const names = [...listbox.querySelectorAll(".kbo-ac-name")].map((n) => n.firstChild?.textContent);
     expect(names).toEqual(["ELECTRABEL"]);
   });
 

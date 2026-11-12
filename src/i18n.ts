@@ -6,6 +6,8 @@ export interface Texts {
   none: string;
   credit: string;
   label: string;
+  /** What the Peppol tag means, as its tooltip. */
+  peppol: string;
 }
 
 const TEXTS: Record<Lang, Texts> = {
@@ -14,24 +16,28 @@ const TEXTS: Record<Lang, Texts> = {
     none: "Geen bedrijf gevonden",
     credit: "Gegevens: KBO",
     label: "Bedrijven",
+    peppol: "Ontvangt facturen via Peppol",
   },
   fr: {
     results: (n) => (n === 1 ? "1 entreprise trouvée" : `${n} entreprises trouvées`),
     none: "Aucune entreprise trouvée",
     credit: "Données : BCE",
     label: "Entreprises",
+    peppol: "Reçoit des factures via Peppol",
   },
   de: {
     results: (n) => (n === 1 ? "1 Unternehmen gefunden" : `${n} Unternehmen gefunden`),
     none: "Kein Unternehmen gefunden",
     credit: "Daten: ZDU",
     label: "Unternehmen",
+    peppol: "Empfängt Rechnungen über Peppol",
   },
   en: {
     results: (n) => (n === 1 ? "1 company found" : `${n} companies found`),
     none: "No company found",
     credit: "Data: KBO",
     label: "Companies",
+    peppol: "Receives invoices over Peppol",
   },
 };
 

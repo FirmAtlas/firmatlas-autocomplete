@@ -20,6 +20,8 @@ export interface Company {
   vat_number: string;
   name: string;
   address: CompanyAddress | null;
+  /** Registered to receive invoices over Peppol at the last check; null before the first check. */
+  peppol?: boolean | null;
 }
 
 /** The form fields a selection fills. Each value is an element or a CSS selector. */
@@ -54,6 +56,11 @@ export interface AttachOptions {
   limit?: number;
   /** The autocomplete endpoint. Default `https://api.firmatlas.be/v1/autocomplete`. */
   endpoint?: string;
+  /**
+   * Where the dropdown goes: an element or a CSS selector, such as the form's landmark. Default `<body>`. The
+   * dropdown is positioned against the viewport, so keep it out of elements with a CSS transform.
+   */
+  container?: string | HTMLElement;
 }
 
 /** A live widget on one input. */
